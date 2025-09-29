@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ایمن مهر دایان | دوربین های مداربسته</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg1:#0f172a; /* slate-900 */
+        --bg2:#1e293b; /* slate-800 */
+        --grad1:#7c3aed; /* violet-600 */
+        --grad2:#06b6d4; /* cyan-500 */
+        --grad3:#22c55e; /* green-500 */
+        --text:#e6eaf3;
+        --muted:#a9b1c6;
+        --card:#111827d9;
+        --border:#ffffff22;
+        --radius:20px;
+        --shadow:0 20px 60px rgba(0,0,0,.35);
+      }
+
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{
+        margin:0;
+        font-family:'Vazirmatn', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        color:var(--text);
+        background:
+          radial-gradient(1000px 500px at 80% -10%, #172554 0%, transparent 60%),
+          radial-gradient(800px 500px at 0% 100%, #0f766e 0%, transparent 60%),
+          linear-gradient(160deg, var(--bg1), var(--bg2));
+        scroll-behavior: smooth; /* پیمایش نرم برای کل صفحه */
+      }
+
+      a{color:inherit;text-decoration:none}
+
+      .container{max-width:1100px;margin:0 auto;padding:0 16px}
+
+      /* Header */
+      header{
+        position:fixed; /* تغییر از sticky به fixed */
+        top:0;
+        left:0;
+        right:0;
+        z-index:1000;
+        background:rgba(17,24,39,.9);
+        backdrop-filter:blur(10px);
+        -webkit-backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--border);
+        transition: all 0.3s ease;
+      }
+      
+      /* اضافه کردن padding به main برای جبران فضای هدر فیکس */
+      main {
+        padding-top: 80px;
+      }
+      
+      .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+      .brand{display:flex;align-items:center;gap:10px}
+      .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--grad1),var(--grad2));box-shadow:0 6px 20px #06b6d466}
+      .brand h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.3px}
+
+      /* Hero */
+      .hero{padding:64px 0 40px}
+      .headline{
+        font-size:clamp(28px,5vw,44px);
+        font-weight:800;
+        line-height:1.25;
+        margin:0 0 14px 0;
+        background:linear-gradient(135deg,var(--grad2),var(--grad1));
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+      }
+      .subtitle{margin:0 0 28px 0;color:var(--muted);font-size:clamp(14px,2.6vw,18px)}
+      .cta{display:flex;gap:10px;flex-wrap:wrap}
+      
+      /* دکمه‌ها با افکت hover */
+      .btn{
+        padding:10px 16px;
+        border-radius:12px;
+        border:1px solid var(--border);
+        background:#ffffff10;
+        color:#fff;
+        cursor:pointer;
+        transition: all 0.3s ease;
+        display: inline-block;
+        text-align: center;
+      }
+      
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        background: rgba(255,255,255,0.2);
+        border-color: rgba(255,255,255,0.4);
+      }
+      
+      .btn.primary{
+        background:linear-gradient(135deg,var(--grad1),var(--grad2));
+        border:none;
+        box-shadow:0 10px 30px #7c3aed55;
+      }
+      
+      .btn.primary:hover {
+        background:linear-gradient(135deg,var(--grad2),var(--grad1));
+        box-shadow:0 15px 40px #7c3aed88;
+        transform: translateY(-3px);
+      }
+
+      /* Card (video/specs) */
+      .section{padding:24px 0 64px}
+      .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+      .card-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
+      .dot{width:10px;height:10px;border-radius:50%}
+      .r{background:#ef4444}.y{background:#f59e0b}.g{background:#22c55e}
+
+      .video-wrap{background:linear-gradient(135deg, #1e293b, #0f172a);text-align:center;padding:20px;border-radius:12px;margin:10px}
+      video{width:30%;height:auto;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.3);border:2px solid rgba(255,255,255,0.1)}
+
+      .content{padding:18px}
+      .content h3{margin:0 0 10px 0;font-size:18px}
+      .specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .spec{background:#ffffff12;border:1px solid var(--border);border-radius:12px;padding:12px}
+      .spec strong{background:linear-gradient(135deg,var(--grad2),var(--grad3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+      /* Footer */
+      footer{padding:28px 0;color:var(--muted);text-align:center;border-top:1px solid var(--border)}
+
+      @media (max-width:768px){
+        video{width:100%}
+        .specs{grid-template-columns:1fr}
+        .nav {
+          flex-direction: column;
+          gap: 15px;
+        }
+        .brand h1 {
+          font-size: 16px;
+        }
+        main {
+          padding-top: 120px; /* افزایش padding برای موبایل */
+        }
+      }
+
+      /* Modal */
+      .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.7);backdrop-filter:blur(5px)}
+      .modal-content{background:var(--card);margin:5% auto;padding:30px;border:1px solid var(--border);border-radius:var(--radius);width:90%;max-width:500px;box-shadow:var(--shadow)}
+      .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+      .close{color:var(--muted);font-size:28px;font-weight:bold;cursor:pointer;transition: color 0.3s ease}
+      .close:hover{color:var(--text)}
+      .contact-info{display:grid;gap:15px}
+      .contact-item{display:flex;align-items:center;gap:10px;padding:10px;background:#ffffff08;border-radius:8px;border:1px solid var(--border);transition: all 0.3s ease}
+      .contact-item:hover {
+        background:#ffffff12;
+        transform: translateX(-5px);
+      }
+      .contact-icon{width:20px;height:20px;background:var(--grad2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+      
+      /* استایل برای هایلایت بخش فعال */
+      .section:target {
+        animation: highlight 2s ease;
+      }
+      
+      @keyframes highlight {
+        0% { background-color: transparent; }
+        50% { background-color: rgba(124, 58, 237, 0.1); }
+        100% { background-color: transparent; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <div class="logo">
+            <img src="https://www.safetynetsecurity.ca/wp-content/uploads/2022/08/cctv-security-camera-tree.jpg" alt="logo" width="36" height="36">
+          </div>
+          <h1>ایمن مهر دایان | دوربین های مداربسته</h1>
+        </div>
+        <div class="cta">
+          <a class="btn" href="#video">مشاهده ویدیو</a>
+          <a class="btn primary" href="#specs">اطلاعات فنی</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h2 class="headline">دوربین پلاک‌خوان هوشمند دوحالته با دقت بالا و عملکرد پایدار</h2>
+          <p class="subtitle">ثبت و تحلیل پلاک در شب و روز، نظارت با کیفیت بالا</p>
+          <div class="cta">
+            <a class="btn primary" href="#specs">اطلاعات فنی</a>
+            <a class="btn" href="#contact">ارتباط با ما</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="video" class="section">
+        <div class="container">
+          <div class="card">
+            <div class="card-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <div class="video-wrap">
+              <video src="https://caspian19.asset.aparat.com/aparat-video/3b34805304397c3fc829fed83d3f3f3063507437-480p.mp4?wmsAuthSign=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbiI6IjU4MzAzMjRmMDg4ZTNlMDBjNDM1YjVlNmJlZWVlODQ0IiwiZXhwIjoxNzU5MDcxODc5LCJpc3MiOiJTYWJhIElkZWEgR1NJRyJ9.mVpeiyKLV-gpm7N44Bap8g7-JaivjXgcJm53uyFKWC8" poster="https://www.safetynetsecurity.ca/wp-content/uploads/2022/08/cctv-security-camera-tree.jpg" controls width="100%" style="max-width:800px;">ویدیو پشتیبانی نمی‌شود</video>
+            </div>
+            <div class="content">
+              <h3>ویدیو آموزشی نحوه نصب</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="specs" class="section">
+        <div class="container">
+          <div class="card" style="padding:18px">
+            <h3 style="margin:0 0 14px 0;font-size:20px">مشخصات فنی</h3>
+            <div class="specs">
+              <div class="spec"><strong>۵ مگاپیکسل</strong> با نرخ ۲۵ فریم بر ثانیه</div>
+              <div class="spec"><strong>فناوری LPR</strong> با لنز ثابت ۳٫۶ میلی‌متری</div>
+              <div class="spec"><strong>نور گرم</strong> (Warm Light LED)</div>
+              <div class="spec"><strong>IP66</strong> بدنه ضد آب و مقاوم</div>
+              <div class="spec"><strong>میکروفون داخلی</strong> ضبط صدای محیط</div>
+              <div class="spec"><strong>تغذیه PoE / ۱۲V DC</strong> جریان ۳۰۰ میلی‌آمپر</div>
+              <div class="spec"><strong>پلاک‌خوانی تا ۶۰km/h</strong> عملکرد شب و روز</div>
+              <div class="spec"><strong>نصب آسان</strong> سازگار با محیط‌های بیرونی</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="card" style="padding:18px;display:grid;gap:12px">
+            <h3 style="margin:0 0 6px 0;font-size:20px">ارتباط با ما</h3>
+            <p style="margin:0;color:var(--muted)">برای مشاوره فنی و استعلام قیمت با ما در تماس باشید.</p>
+            <div style="display:flex;justify-content:center;margin-top:10px">
+              <button class="btn primary" onclick="openContactModal()" style="width:200px;padding:12px 20px;font-size:16px">برقراری تماس</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal تماس -->
+    <div id="contactModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 style="margin:0;color:var(--text)">اطلاعات تماس</h3>
+          <span class="close" onclick="closeContactModal()">&times;</span>
+        </div>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <strong>تلفن:</strong> 021-12345678
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div>
+              <strong>موبایل:</strong> 09123456789
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <strong>ایمیل:</strong> info@dayan.ir
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>آدرس:</strong> تهران، خیابان ولیعصر، پلاک 123
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕒</div>
+            <div>
+              <strong>ساعات کاری:</strong> شنبه تا پنج‌شنبه 8:00 - 17:00
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function openContactModal() {
+        document.getElementById('contactModal').style.display = 'block';
+      }
+
+      function closeContactModal() {
+        document.getElementById('contactModal').style.display = 'none';
+      }
+
+      // بستن مودال با کلیک روی پس‌زمینه
+      window.onclick = function(event) {
+        const modal = document.getElementById('contactModal');
+        if (event.target == modal) {
+          modal.style.display = 'none';
+        }
+      }
+      
+      // تنظیم پیمایش نرم برای anchorها
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            // محاسبه موقعیت با در نظر گرفتن ارتفاع هدر
+            const headerHeight = document.querySelector('header').offsetHeight;
+            const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+            
+            window.scrollTo({
+              top: targetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
